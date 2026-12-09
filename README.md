@@ -7,6 +7,7 @@
 ###### Registro consultas
 ###### historico de atendimento dos pacientes
 ###### Agendamento
+###### Controle Procedimento
 ###### Telas
 
 ##### Atributos de cada classe:
@@ -21,7 +22,9 @@
 ###### Historico atendimento:
 ###### Data_consulta, nome_animal e nome_veterinario.
 ###### Agendamento:
-###### Data_agendada, horario_Agendado, Nome_Animal, nome_Veterinario, tutor.
+###### Data_agendada, horario_Agendado, Nome_Animal, nome_Veterinario, tutor, Controle_procedimento.
+###### Controle de procedimento:
+###### Vacinas, banhos, exames.
 ###### Telas:
 ###### Tela inicial, com opçoes: Cadastro_Animal, Historico_consulta, Agendamentos, historico de atendimentos
 ##### Relação das classes:
