@@ -6,7 +6,7 @@ private String raça;
 private int idade;
 private double peso;
 private String tipo_Animal;
-private Tutores tutor;
+
 
 public Animal(String nome_Animal, String raça, int idade, double peso, String tipo_Animal) {
 	Nome_Animal = nome_Animal;

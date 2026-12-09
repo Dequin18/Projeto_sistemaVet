@@ -23,6 +23,9 @@ public void setIdade(int idade) {
 	this.idade = idade;
 }
 
+public void MostrarInformacoes() {
+	System.out.println(nome + idade + animal.getNome_Animal());
+}
 
 	
 	
