@@ -11,9 +11,7 @@ public class Registro_consulta {
 
     public Registro_consulta() {}
 
-    public Registro_consulta(Animal animal, Veterinario vet,
-            Controle_procedimentos controle, String horario,
-            String data, String observacoes) {
+    public Registro_consulta(Animal animal, Veterinario vet, Controle_procedimentos controle, String horario, String data, String observacoes) {
 
         this.animal = animal;
         this.vet = vet;
