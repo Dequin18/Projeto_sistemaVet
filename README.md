@@ -5,13 +5,14 @@
 ###### Veterinarios
 ###### Animais
 ###### Registro consultas
-###### Ligar animais aos tutores
-###### Ligar Animais ao veterinarios
 ###### historico de atendimento dos pacientes
 ###### Agendamento
 ###### Telas
+
 ##### Atributos de cada classe:
 ###### t
 ##### Relação das classes:
+###### Ligar animais aos tutores
+###### Ligar Animais ao veterinarios
 ######
 ######
