@@ -10,10 +10,10 @@ public class Historico {
     private Registro_consulta RG1;
     private List<Registro_consulta> historicos;
 
-    public Historico(String Nome_Animal, String Data_consulta) {
+    public Historico() {
 
-        this.Nome_Animal = Nome_Animal;
-        this.Data_Consulta = Data_consulta;
+       // this.Nome_Animal = Nome_Animal;
+       // this.Data_Consulta = Data_consulta;
       
         historicos = new ArrayList<Registro_consulta>();
     }

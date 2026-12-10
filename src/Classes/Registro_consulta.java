@@ -18,6 +18,7 @@ public class Registro_consulta {
 		this.data = data;
 		this.control = control;
 		this.Observacoes = observacoes;
+		h1 = new Historico();
 		procedimentos_feitos = new ArrayList<Controle_procedimentos>();
 	}
 	public String getHorario() {
@@ -57,9 +58,6 @@ public class Registro_consulta {
 		
 		
 		do {
-			System.out.println("Deseja adicionar um procedimento? S/N");
-			i = ler.nextLine();
-			ler.nextLine();
 			System.out.println("Nome do procedimento:");
 			String nomeP = ler.nextLine();
 			System.out.println("Digite o valor:");
@@ -69,8 +67,10 @@ public class Registro_consulta {
 			
 			control = new Controle_procedimentos(nomeP, valor, Obs);
 			procedimentos_feitos.add(control);
+			System.out.println("Deseja adicionar um procedimento? S/N");
+			i = ler.nextLine();
 			
-		} while (i == "N");
+		} while (i.equalsIgnoreCase("s"));
 		
 		System.out.println("Observacoes: ");
 		Observacoes = ler.nextLine();
