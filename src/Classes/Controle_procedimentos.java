@@ -32,7 +32,9 @@ public class Controle_procedimentos {
 	public void setObservar(String observar) {
 		this.observar = observar;
 	}
-    
+    public String toString() {
+    	return "\nNome do procedimento: " + nome + "\nValor do procedimento: R$ " + valor + "\nObservacao do procedimento: " + observar; 
+    }
     
     
 }

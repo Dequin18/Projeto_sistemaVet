@@ -26,6 +26,12 @@ public class Historico {
 	   System.out.println("Nao foi possivel adicionar ao historico");
    }
     }
+    
+    public void MostrarHistorico() {
+    	System.out.println(historicos.toString());
+    
+    	
+    }
 
  
 }

@@ -4,10 +4,11 @@ import java.util.Scanner;
 
 public class Clinica {
 private Registro_consulta consults;
-	
+private Historico h1;
 	
 public Clinica() {
 	consults = new Registro_consulta(null, null, null, null);
+	h1 = new Historico();
 }
 
 	public void rotina() {
@@ -22,7 +23,7 @@ public Clinica() {
 	System.out.println("2- Cadastrar Animal");
 	System.out.println("3- Registrar consulta");
 	System.out.println("4- Historico de consultas");
-System.out.println("Escolha uma opçcao: ");	
+	System.out.println("Escolha uma opçcao: ");	
 op = ler.nextInt();
 		switch (op) {
 		case 1: 
@@ -33,9 +34,11 @@ op = ler.nextInt();
 			break;
 		case 3: 
 			consults.Rotina();
+			h1.AdicionarRegistro(consults);
+			
 			break;
 		case 4: 
-			
+			h1.MostrarHistorico();
 			break;
 		case 5: 
 			
@@ -50,7 +53,7 @@ op = ler.nextInt();
 		
 		
 		
-	} while (op > 5);
+	} while (op < 5);
 	
 	}
 }

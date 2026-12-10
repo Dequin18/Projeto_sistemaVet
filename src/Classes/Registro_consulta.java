@@ -62,7 +62,8 @@ public class Registro_consulta {
 			String nomeP = ler.nextLine();
 			System.out.println("Digite o valor:");
 			double valor = ler.nextDouble();
-			System.out.println("Observações: ");
+			System.out.println("Observações do procedimento: ");
+			ler.nextLine();
 			String Obs = ler.nextLine();
 			
 			control = new Controle_procedimentos(nomeP, valor, Obs);
@@ -72,14 +73,14 @@ public class Registro_consulta {
 			
 		} while (i.equalsIgnoreCase("s"));
 		
-		System.out.println("Observacoes: ");
+		System.out.println("Observacoes da consulta: ");
 		Observacoes = ler.nextLine();
 		h1.AdicionarRegistro(this);
 
 	}
 
 	public String toString() {
-		return "\nData: " + data + "\nHorario: " + Horario + "\nProcedimentos feitos:" + control + "Observacoes: " + Observacoes;
+		return "\nData: " + data + "\nHorario: " + Horario + "\nProcedimentos feitos:" + control + "\nObservacoes: " + Observacoes;
 	}
     
 
