@@ -1,84 +1,73 @@
 package Classes;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class Tutores {
 
     private String nome;
-    private int idade;
-    private ArrayList<Animal> animais;
+    private String CPF;
+    private String Telefone;
+    private Animal ani;
+    private List<Animal> meusAnimais;
+    
+	public Tutores(String nome, String cPF, String telefone, Animal ani) {
+		super();
+		this.nome = nome;
+		this.CPF = cPF;
+		this.Telefone = telefone;
+		meusAnimais = new ArrayList<Animal>();
+	}
 
-    public Tutores() {
-        animais = new ArrayList<Animal>();
-    }
+	public String getNome() {
+		return nome;
+	}
 
-    public Tutores(String nome, int idade) {
-        this.nome = nome;
-        this.idade = idade;
-        animais = new ArrayList<Animal>();
-    }
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
 
-    public Tutores(String nome, int idade, Animal animal) {
-        this(nome, idade);
+	public String getCPF() {
+		return CPF;
+	}
 
-        if (animal != null) {
-            adicionarAnimal(animal);
-        }
-    }
+	public void setCPF(String cPF) {
+		CPF = cPF;
+	}
 
-    public String getNome() {
-        return nome;
-    }
+	public String getTelefone() {
+		return Telefone;
+	}
 
-    public void setNome(String nome) {
-        this.nome = nome;
-    }
+	public void setTelefone(String telefone) {
+		Telefone = telefone;
+	}
+   
 
-    public int getIdade() {
-        return idade;
-    }
+public void AddAnimais(String nome_Animal, String raça, int idade,double peso, String tipo_Animal) {
+	ani = new Animal(nome_Animal, raça, idade, peso, tipo_Animal);
+	meusAnimais.add(ani);
+	
+	}
+	
+public void RemoveAnimais(String name) {
+		if(meusAnimais.removeIf(ani -> ani.getNome_Animal().equalsIgnoreCase(name))) {
+			System.out.println("Animal removido com sucesso");
+		}
+		else {
+			System.out.println("Animal nao encontrado");
+		}
+	}
 
-    public void setIdade(int idade) {
-        this.idade = idade;
-    }
-
-    public ArrayList<Animal> getAnimais() {
-        return new ArrayList<Animal>(animais);
-    }
-
-    public void adicionarAnimal(Animal animal) {
-        if (animal != null) {
-
-            if (animal.getTutor() == null || animal.getTutor() == this) {
-
-                if (!animais.contains(animal)) {
-                    animais.add(animal);
-                }
-
-                animal.vincularTutor(this);
-            }
-        }
-    }
-
-    public void removerAnimal(Animal animal) {
-        if (animal != null && animais.contains(animal)) {
-            animais.remove(animal);
-            animal.vincularTutor(null);
-        }
-    }
-
-    public void MostrarInformacoes() {
-        System.out.println("Nome: " + nome);
-        System.out.println("Idade: " + idade);
-
-        System.out.println("Animais do tutor:");
-
-        if (animais.isEmpty()) {
-            System.out.println("Nenhum animal cadastrado.");
-        }
-
-        for (Animal animal : animais) {
-            System.out.println(animal.getNome_Animal());
-        }
-    }
+public void ListarAnimais() {
+	System.out.println(meusAnimais.toString());
 }
+
+
+
+
+
+
+
+}
+    
