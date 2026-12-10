@@ -1,5 +1,7 @@
 package Classes;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Registro_consulta {
@@ -7,13 +9,16 @@ public class Registro_consulta {
     private String Horario;
     private String data;
     private Controle_procedimentos control;
+    private Historico h1;
     private String Observacoes;
+    private List<Controle_procedimentos> procedimentos_feitos;
 	public Registro_consulta(String horario, String data, Controle_procedimentos control, String observacoes) {
 		super();
 		this.Horario = horario;
 		this.data = data;
 		this.control = control;
 		this.Observacoes = observacoes;
+		procedimentos_feitos = new ArrayList<Controle_procedimentos>();
 	}
 	public String getHorario() {
 		return Horario;
@@ -42,7 +47,7 @@ public class Registro_consulta {
 	
 	public void Rotina() {
 		Scanner ler = new Scanner(System.in);
-		
+		String i = null;
 		System.out.println("Digite a data");
 		data = ler.nextLine();
 		ler.nextLine();
@@ -51,10 +56,26 @@ public class Registro_consulta {
 		Horario = ler.nextLine();
 		
 		
+		do {
+			System.out.println("Deseja adicionar um procedimento? S/N");
+			i = ler.nextLine();
+			ler.nextLine();
+			System.out.println("Nome do procedimento:");
+			String nomeP = ler.nextLine();
+			System.out.println("Digite o valor:");
+			double valor = ler.nextDouble();
+			System.out.println("Observações: ");
+			String Obs = ler.nextLine();
+			
+			control = new Controle_procedimentos(nomeP, valor, Obs);
+			procedimentos_feitos.add(control);
+			
+		} while (i == "N");
 		
 		System.out.println("Observacoes: ");
 		Observacoes = ler.nextLine();
-		
+		h1.AdicionarRegistro(this);
+
 	}
 
 	public String toString() {
