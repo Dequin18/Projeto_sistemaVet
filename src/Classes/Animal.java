@@ -2,6 +2,7 @@ package Classes;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
 
 public class Animal {
 
@@ -67,6 +68,8 @@ public class Animal {
     
     public void AddConsulta(Registro_consulta rg) {
     	consults.add(rg);
+    	
+    	
     	
     }
     

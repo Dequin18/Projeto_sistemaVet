@@ -12,11 +12,12 @@ public class Registro_consulta {
     private Historico h1;
     private String Observacoes;
     private List<Controle_procedimentos> procedimentos_feitos;
-	public Registro_consulta(String horario, String data, Controle_procedimentos control, String observacoes) {
+    
+    
+	public Registro_consulta(String horario, String data, String observacoes) {
 		super();
 		this.Horario = horario;
 		this.data = data;
-		this.control = control;
 		this.Observacoes = observacoes;
 		h1 = new Historico();
 		procedimentos_feitos = new ArrayList<Controle_procedimentos>();
@@ -45,7 +46,9 @@ public class Registro_consulta {
 	public void setObservacoes(String observacoes) {
 		Observacoes = observacoes;
 	}
-	
+	public void adicionarProcedimento(Controle_procedimentos procedimento) {
+        procedimentos_feitos.add(procedimento);
+    }
 	public void Rotina() {
 		Scanner ler = new Scanner(System.in);
 		String i = null;
