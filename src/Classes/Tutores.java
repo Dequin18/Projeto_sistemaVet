@@ -11,7 +11,6 @@ public class Tutores {
     private String Telefone;
     private Animal ani;
     private List<Animal> meusAnimais;
-    private List<Tutores> teste;
     
 	public Tutores(String nome, String cPF, String telefone) {
 		super();
@@ -19,7 +18,7 @@ public class Tutores {
 		this.CPF = cPF;
 		this.Telefone = telefone;
 		meusAnimais = new ArrayList<Animal>();
-		teste = new ArrayList<Tutores>();
+
 	}
 public Tutores() {
 	 this.meusAnimais = new ArrayList<>();

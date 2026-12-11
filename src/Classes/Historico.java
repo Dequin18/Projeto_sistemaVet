@@ -4,11 +4,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class Historico {
-    private Registro_consulta RG1;
-    private List<Registro_consulta> historicos;
+
+	private List<Registro_consulta> historicos;
 
     public Historico() {
-    	
+    
         historicos = new ArrayList<Registro_consulta>();
     }
     
@@ -22,10 +22,12 @@ public class Historico {
     }
     
     public void MostrarHistorico() {
-    	System.out.println(historicos.toString());
-    
-    	
+    	System.out.println(historicos.toString());    	
     }
+   
+ 
+    
+    
 
  
 }

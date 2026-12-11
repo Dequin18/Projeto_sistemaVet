@@ -11,7 +11,6 @@ public class Animal {
     private String tipo_Animal;
     private int idade;
     private double peso;
-    private Registro_consulta constul;
     private List<Registro_consulta> consults;
  
 
@@ -68,9 +67,6 @@ public class Animal {
     
     public void AddConsulta(Registro_consulta rg) {
     	consults.add(rg);
-    	
-    	
-    	
     }
     
     public void HistoricoCOnsult() {
