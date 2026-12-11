@@ -90,6 +90,7 @@ private String lerEFormatarCpf() {
 				//criar verificacao de numero;
 				System.out.println("Digite o peso do animal");
 				double peso = ler.nextDouble();
+				ler.nextLine();
 				System.out.println("Digite o tipo de animal");
 				String tipo = lerTexto();
 
@@ -148,10 +149,11 @@ private String lerEFormatarCpf() {
 				if (anim != null) {
 					anim.HistoricoCOnsult();
 					achou = true;
+					break;
 				}
 			}
 		}
-		if (!achou)
+		if (achou == false)
 			System.out.println("Animal nao encontrado");
 	}
 
@@ -197,10 +199,10 @@ private String lerEFormatarCpf() {
 					h1.MostrarHistorico();					
 				break;
 				case 2:
-					String Nome_Animal2 = null;
+					ler.nextLine(); 
 					System.out.println("Digite o nome do animal: ");
-					nome_Animal = ler.nextLine();
-					MostrarHistoricoAnimal(Nome_Animal2);
+					String nome_Animal2 = ler.nextLine();
+					MostrarHistoricoAnimal(nome_Animal2);
 				break;		
 				default:
 					System.out.println("Digite uma opcao valida");
