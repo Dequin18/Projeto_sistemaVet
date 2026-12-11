@@ -91,7 +91,7 @@ private String lerEFormatarCpf() {
 				System.out.println("Digite o peso do animal");
 				double peso = ler.nextDouble();
 				System.out.println("Digite o tipo de animal");
-				String tipo = LerTelefone();
+				String tipo = lerTexto();
 
 				i.AddAnimais(neme, raca, idade, peso, tipo);
 				i.ListarAnimais();
