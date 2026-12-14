@@ -4,6 +4,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
+import javax.swing.text.MaskFormatter;
+
 public class Clinica {
 	private final Scanner ler = new Scanner(System.in);
 	private Historico h1;
@@ -11,20 +13,69 @@ public class Clinica {
 
 	public Clinica() {
 		this.h1 = new Historico();
+
 		this.ListaTutores = new ArrayList<Tutor>();
 
 	}
+	
+	
+	
+private String LerTelefone() {
+	while(true) {
+		String telefone = ler.nextLine();
+		String telefoneFormato = telefone.replaceAll("[^0-9]", "");
+		
+		if(telefoneFormato.length() == 11) {
+			return telefoneFormato.replaceAll("(\\d{2})(\\d{5})(\\d{4})","($1) $2-$3");
+		} else {
+			System.out.println("Numero de telefone invalido!");
+		}
+	}
+}
+
+private String lerTexto() {
+	while(true) {
+		String Texto = ler.nextLine().trim();
+		
+		if(!Texto.isEmpty()) {
+			return Texto;
+			
+		}
+		System.out.println("Digite um nome valido!");
+	}
+	
+}
+
+
+private String lerEFormatarCpf() {
+    while (true) {
+      
+        String entrada = ler.nextLine();
+
+    
+        String cpfLimpo = entrada.replaceAll("[^0-9]", "");
+
+       
+        if (cpfLimpo.length() == 11) {
+           
+            return cpfLimpo.replaceAll("(\\d{3})(\\d{3})(\\d{3})(\\d{2})", "$1.$2.$3-$4");
+        } else {
+            System.out.println("Erro: O CPF precisa ter 11 números!");
+        }
+    }
+}
 
 	public void criarPessoa() {
 		Tutor t1;
 		System.out.println("Digite o nome");
-		String nome = ler.nextLine();
+		String nome = lerTexto();
 		System.out.println("Digite o cpf");
-		String cpf = ler.nextLine();
+		String cpf = lerEFormatarCpf();
 		System.out.println("Digite o telefone");
-		String telefone = ler.nextLine();
+		String telefone = LerTelefone();
 		t1 = new Tutor(nome, cpf, telefone);
 		ListaTutores.add(t1);
+		System.out.println(t1.getNome());
 		System.out.println(ListaTutores.toString());
 	}
 
@@ -33,22 +84,24 @@ public class Clinica {
 		for (Tutor i : ListaTutores) {
 			if (i.getNome().equalsIgnoreCase(nome)) {
 				System.out.println("Digite o nome do animal");
-				String neme = ler.nextLine();
+				String neme = lerTexto();
 				System.out.println("Digite a raca do animal");
-				String raca = ler.nextLine();
+				String raca = lerTexto();
 				System.out.println("Digite a idade do animal");
 				int idade = ler.nextInt();
+				//criar verificacao de numero;
 				System.out.println("Digite o peso do animal");
 				double peso = ler.nextDouble();
+				ler.nextLine();
 				System.out.println("Digite o tipo de animal");
-				String tipo = ler.nextLine();
+				String tipo = lerTexto();
 
 				i.addAnimais(neme, raca, idade, peso, tipo);
 				i.listarAnimais();
 				return;
 			}
 		}
-		System.out.println("TUtor nao existe nao existe");
+		System.out.println("Tutor nao existe nao existe");
 	}
 
 	public void registrarConsultas(String nome) {
@@ -66,16 +119,18 @@ public class Clinica {
 				System.out.println("Digite a data da consulta: ");
 				data2 = ler.nextLine();
 				System.out.println("Digite a observacao da consulta: ");
-				obs = ler.nextLine();
-				Registroconsulta rg = new Registroconsulta(horario, data2, obs);
+
+				obs = lerTexto();
+				RegistroConsulta rg = new RegistroConsulta(horario, data2, obs);
+
 				do {
 					System.out.println("Nome do procedimento:");
-					String nomeP = ler.nextLine();
+					String nomeP = lerTexto();
 					System.out.println("Digite o valor:");
 					double valor = ler.nextDouble();
 					System.out.println("Observações do procedimento: ");
 					ler.nextLine();
-					String Obs = ler.nextLine();
+					String Obs = lerTexto();
 
 					control = new ControleProcedimentos(nomeP, valor, Obs);
 					rg.adicionarProcedimento(control);
@@ -98,10 +153,11 @@ public class Clinica {
 				if (anim != null) {
 					anim.HistoricoCOnsult();
 					achou = true;
+					break;
 				}
 			}
 		}
-		if (!achou)
+		if (achou == false)
 			System.out.println("Animal nao encontrado");
 	}
 
@@ -118,6 +174,7 @@ public class Clinica {
 			System.out.println("5- Sair");
 			System.out.println("Escolha uma opçcao: ");
 			op = ler.nextInt();
+			ler.nextLine();
 			switch (op) {
 			
 			case 1:
@@ -146,10 +203,11 @@ public class Clinica {
 					h1.mostrarHistorico();					
 				break;
 				case 2:
-					String Nome_Animal2 = null;
+					ler.nextLine(); 
 					System.out.println("Digite o nome do animal: ");
-					nome_Animal = ler.nextLine();
-					mostrarHistoricoAnimal(Nome_Animal2);
+
+					String nome_Animal2 = ler.nextLine();
+					mostrarHistoricoAnimal(nome_Animal2);
 				break;		
 				default:
 					System.out.println("Digite uma opcao valida");

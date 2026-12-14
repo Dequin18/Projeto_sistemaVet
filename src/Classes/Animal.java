@@ -12,7 +12,7 @@ public class Animal {
     private String tipoAnimal;
     private int idade;
     private double peso;
-    private List<Registroconsulta> consults;
+    private List<RegistroConsulta> consults;
  
 
 
@@ -23,7 +23,7 @@ public class Animal {
         this.idade = idade;
         this.peso = peso;
         this.tipoAnimal = tipoAnimal;
-        consults = new ArrayList<Registroconsulta>();
+        consults = new ArrayList<RegistroConsulta>();
    
     }
 
@@ -66,7 +66,7 @@ public class Animal {
     }
  
     
-    public void AddConsulta(Registroconsulta rg) {
+    public void AddConsulta(RegistroConsulta rg) {
     	consults.add(rg);
     }
     

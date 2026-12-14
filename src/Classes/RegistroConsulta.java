@@ -4,7 +4,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class Registroconsulta {
+public class RegistroConsulta {
     
     private String Horario;
     private String data;
@@ -13,7 +13,7 @@ public class Registroconsulta {
     private List<ControleProcedimentos> procedimentos_feitos;
     
     
-	public Registroconsulta(String horario, String data, String observacoes) {
+	public RegistroConsulta(String horario, String data, String observacoes) {
 		super();
 		this.Horario = horario;
 		this.data = data;

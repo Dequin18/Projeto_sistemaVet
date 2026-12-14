@@ -5,14 +5,14 @@ import java.util.List;
 
 public class Historico {
 
-	private List<Registroconsulta> historicos;
+	private List<RegistroConsulta> historicos;
 
     public Historico() {
     
-        historicos = new ArrayList<Registroconsulta>();
+        historicos = new ArrayList<RegistroConsulta>();
     }
     
-    public void adicionarRegistro(Registroconsulta RG1) {
+    public void adicionarRegistro(RegistroConsulta RG1) {
    if(historicos != null) {
 	   historicos.add(RG1);	
 	   System.out.println("Adicionado ao historico");
