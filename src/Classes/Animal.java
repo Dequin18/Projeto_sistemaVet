@@ -75,7 +75,12 @@ public class Animal {
     }
     
     public String toString() {
-    	return nomeAnimal;
+    	return 	"-----------------------------" +
+    	"\n Tipo do animal " + tipoAnimal +
+    	"\n Nome do animal" + nomeAnimal +
+    	"\n Idade animal: " + idade +
+    	"\n peso do animal: " + peso +
+    	"\n Raça do animal: " + raça;
     	
     }
 

@@ -47,6 +47,21 @@ private String lerTexto() {
 }
 
 
+private void mostrarDadosTutores() {
+	for(Tutor i : ListaTutores) {
+	System.out.println("----------------------------");
+	System.out.println(" Dados dos tutores ");
+	System.out.println("Nome do tutor: " + i.getNome());
+	System.out.println("CPF do tutor: " + i.getCpf());
+	System.out.println("Telefone do tutor: " + i.getTelefone());
+	System.out.println("Animais cadastrados: ");
+	i.listarAnimais();
+	
+	
+	}
+	
+}
+
 private String lerEFormatarCpf() {
     while (true) {
       
@@ -75,8 +90,9 @@ private String lerEFormatarCpf() {
 		String telefone = LerTelefone();
 		t1 = new Tutor(nome, cpf, telefone);
 		ListaTutores.add(t1);
-		System.out.println(t1.getNome());
-		System.out.println(ListaTutores.toString());
+
+		
+	
 	}
 
 	public void adicionarAnimais(String nome) {
@@ -171,7 +187,8 @@ private String lerEFormatarCpf() {
 			System.out.println("2- Cadastrar Animal");
 			System.out.println("3- Registrar consulta");
 			System.out.println("4- Historico de consultas");
-			System.out.println("5- Sair");
+			System.out.println("5- Historico de cadastros");
+			System.out.println("6- Sair");
 			System.out.println("Escolha uma opçcao: ");
 			op = ler.nextInt();
 			ler.nextLine();
@@ -182,6 +199,13 @@ private String lerEFormatarCpf() {
 				break;
 				
 			case 2:
+			    if (ListaTutores.isEmpty()) {
+			        System.out.println("Nenhum tutor cadastrado ainda.");
+			    } else {
+			        for (Tutor i : ListaTutores) {
+			            System.out.println("Tutores cadastrados: " + i.getNome());
+			        }
+			    }
 				System.out.println("Digite o nome do instrutor do animal: ");
 				String name = ler.nextLine();
 				adicionarAnimais(name);
@@ -204,6 +228,10 @@ private String lerEFormatarCpf() {
 				break;
 				case 2:
 					ler.nextLine(); 
+					for (Tutor tutor : ListaTutores) {
+						tutor.listarAnimais();
+						
+						}
 					System.out.println("Digite o nome do animal: ");
 
 					String nome_Animal2 = ler.nextLine();
@@ -215,6 +243,10 @@ private String lerEFormatarCpf() {
 				break;
 			
 			case 5:
+				mostrarDadosTutores();
+				
+				break;
+			case 6:
 				System.out.println("Saindo...");
 				break;
 
@@ -222,7 +254,7 @@ private String lerEFormatarCpf() {
 				System.out.println("Opcao invalida!");
 			}
 
-		} while (op != 5);
+		} while (op != 6);
 
 	}
 }
