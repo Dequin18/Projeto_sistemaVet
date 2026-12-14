@@ -1,12 +1,12 @@
 package Classes;
 
 
-public class Controle_procedimentos {
+public class ControleProcedimentos {
 
     private String nome;
     private double valor;
     private String observar;
-	public Controle_procedimentos(String nome, double valor, String observar) {
+	public ControleProcedimentos(String nome, double valor, String observar) {
 		super();
 		this.nome = nome;
 		this.valor = valor;

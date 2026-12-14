@@ -7,30 +7,30 @@ import java.util.Scanner;
 public class Clinica {
 	private final Scanner ler = new Scanner(System.in);
 	private Historico h1;
-	private List<Tutores> ListaTutores;
+	private List<Tutor> ListaTutores;
 
 	public Clinica() {
 		this.h1 = new Historico();
-		this.ListaTutores = new ArrayList<Tutores>();
+		this.ListaTutores = new ArrayList<Tutor>();
 
 	}
 
 	public void criarPessoa() {
-		Tutores t1;
+		Tutor t1;
 		System.out.println("Digite o nome");
 		String nome = ler.nextLine();
 		System.out.println("Digite o cpf");
 		String cpf = ler.nextLine();
 		System.out.println("Digite o telefone");
 		String telefone = ler.nextLine();
-		t1 = new Tutores(nome, cpf, telefone);
+		t1 = new Tutor(nome, cpf, telefone);
 		ListaTutores.add(t1);
 		System.out.println(ListaTutores.toString());
 	}
 
-	public void AdicionarAnimais(String nome) {
+	public void adicionarAnimais(String nome) {
 
-		for (Tutores i : ListaTutores) {
+		for (Tutor i : ListaTutores) {
 			if (i.getNome().equalsIgnoreCase(nome)) {
 				System.out.println("Digite o nome do animal");
 				String neme = ler.nextLine();
@@ -43,22 +43,22 @@ public class Clinica {
 				System.out.println("Digite o tipo de animal");
 				String tipo = ler.nextLine();
 
-				i.AddAnimais(neme, raca, idade, peso, tipo);
-				i.ListarAnimais();
+				i.addAnimais(neme, raca, idade, peso, tipo);
+				i.listarAnimais();
 				return;
 			}
 		}
 		System.out.println("TUtor nao existe nao existe");
 	}
 
-	public void RegistrarConsultas(String nome) {
+	public void registrarConsultas(String nome) {
 		String horario = null;
 		String data2 = null;
 		String obs = null;
-		Controle_procedimentos control;
+		ControleProcedimentos control;
 		String it;
 
-		for (Tutores i : ListaTutores) {
+		for (Tutor i : ListaTutores) {
 			if (i.buscarAni(nome) != null) {
 				Animal anim = i.buscarAni(nome);
 				System.out.println("Digite o horario da consulta: ");
@@ -67,7 +67,7 @@ public class Clinica {
 				data2 = ler.nextLine();
 				System.out.println("Digite a observacao da consulta: ");
 				obs = ler.nextLine();
-				Registro_consulta rg = new Registro_consulta(horario, data2, obs);
+				Registroconsulta rg = new Registroconsulta(horario, data2, obs);
 				do {
 					System.out.println("Nome do procedimento:");
 					String nomeP = ler.nextLine();
@@ -77,22 +77,22 @@ public class Clinica {
 					ler.nextLine();
 					String Obs = ler.nextLine();
 
-					control = new Controle_procedimentos(nomeP, valor, Obs);
+					control = new ControleProcedimentos(nomeP, valor, Obs);
 					rg.adicionarProcedimento(control);
 					System.out.println("Deseja adicionar um procedimento? S/N");
 					it = ler.nextLine();
 
 				} while (it.equalsIgnoreCase("s"));
 				anim.AddConsulta(rg);
-				h1.AdicionarRegistro(rg);
+				h1.adicionarRegistro(rg);
 
 			}
 		}
 	}// fim do metodo registrar consulta
 
-	public void MostrarHistoricoAnimal(String nome) {
+	public void mostrarHistoricoAnimal(String nome) {
 		boolean achou = false;
-		for (Tutores i : ListaTutores) {
+		for (Tutor i : ListaTutores) {
 			if (i.buscarAni(nome) != null) {
 				Animal anim = i.buscarAni(nome);
 				if (anim != null) {
@@ -105,7 +105,7 @@ public class Clinica {
 			System.out.println("Animal nao encontrado");
 	}
 
-	public void InicializarSistema() {
+	public void inicializarSistema() {
 		int op;
 
 		do {
@@ -127,13 +127,13 @@ public class Clinica {
 			case 2:
 				System.out.println("Digite o nome do instrutor do animal: ");
 				String name = ler.nextLine();
-				AdicionarAnimais(name);
+				adicionarAnimais(name);
 				break;
 				
 			case 3:
 				System.out.println("Digite o nome do animal: ");
 				String nome_Animal = ler.nextLine();
-				RegistrarConsultas(nome_Animal);
+				registrarConsultas(nome_Animal);
 				break;
 				
 			case 4:
@@ -143,13 +143,13 @@ public class Clinica {
 				i = ler.nextInt();
 				switch (i) {
 				case 1: 
-					h1.MostrarHistorico();					
+					h1.mostrarHistorico();					
 				break;
 				case 2:
 					String Nome_Animal2 = null;
 					System.out.println("Digite o nome do animal: ");
 					nome_Animal = ler.nextLine();
-					MostrarHistoricoAnimal(Nome_Animal2);
+					mostrarHistoricoAnimal(Nome_Animal2);
 				break;		
 				default:
 					System.out.println("Digite uma opcao valida");

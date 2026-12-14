@@ -7,40 +7,40 @@ import java.util.List;
 
 public class Animal {
 
-    private String Nome_Animal;
+    private String nomeAnimal;
     private String raça;
-    private String tipo_Animal;
+    private String tipoAnimal;
     private int idade;
     private double peso;
-    private List<Registro_consulta> consults;
+    private List<Registroconsulta> consults;
  
 
 
-    public Animal(String nome_Animal, String raça, int idade,double peso, String tipo_Animal) {
+    public Animal(String nomeAnimal, String raça, int idade,double peso, String tipoAnimal) {
 
-        this.Nome_Animal = nome_Animal;
+        this.nomeAnimal = nomeAnimal;
         this.raça = raça;
         this.idade = idade;
         this.peso = peso;
-        this.tipo_Animal = tipo_Animal;
-        consults = new ArrayList<Registro_consulta>();
+        this.tipoAnimal = tipoAnimal;
+        consults = new ArrayList<Registroconsulta>();
    
     }
 
 
-    public String getTipo_Animal() {
-		return tipo_Animal;
+    public String getTipoAnimal() {
+		return tipoAnimal;
 		}
-	public void setTipo_Animal(String tipo_Animal) {
-		this.tipo_Animal = tipo_Animal;
+	public void setTipoAnimal(String tipo_Animal) {
+		this.tipoAnimal = tipo_Animal;
 	}
 
 
-	public String getNome_Animal() {
-        return Nome_Animal;
+	public String getNomeAnimal() {
+        return nomeAnimal;
     }
-    public void setNome_Animal(String nome_Animal) {
-        Nome_Animal = nome_Animal;
+    public void setNomeAnimal(String nome_Animal) {
+        nomeAnimal = nome_Animal;
     }
 
     public String getRaça() {
@@ -66,7 +66,7 @@ public class Animal {
     }
  
     
-    public void AddConsulta(Registro_consulta rg) {
+    public void AddConsulta(Registroconsulta rg) {
     	consults.add(rg);
     }
     
@@ -75,7 +75,7 @@ public class Animal {
     }
     
     public String toString() {
-    	return Nome_Animal;
+    	return nomeAnimal;
     	
     }
 

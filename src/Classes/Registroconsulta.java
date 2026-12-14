@@ -4,21 +4,21 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class Registro_consulta {
+public class Registroconsulta {
     
     private String Horario;
     private String data;
-    private Controle_procedimentos control;
+    private ControleProcedimentos control;
     private String Observacoes;
-    private List<Controle_procedimentos> procedimentos_feitos;
+    private List<ControleProcedimentos> procedimentos_feitos;
     
     
-	public Registro_consulta(String horario, String data, String observacoes) {
+	public Registroconsulta(String horario, String data, String observacoes) {
 		super();
 		this.Horario = horario;
 		this.data = data;
 		this.Observacoes = observacoes;
-		procedimentos_feitos = new ArrayList<Controle_procedimentos>();
+		procedimentos_feitos = new ArrayList<ControleProcedimentos>();
 	}
 	public String getHorario() {
 		return Horario;
@@ -32,10 +32,10 @@ public class Registro_consulta {
 	public void setData(String data) {
 		this.data = data;
 	}
-	public Controle_procedimentos getControl() {
+	public ControleProcedimentos getControl() {
 		return control;
 	}
-	public void setControl(Controle_procedimentos control) {
+	public void setControl(ControleProcedimentos control) {
 		this.control = control;
 	}
 	public String getObservacoes() {
@@ -44,7 +44,7 @@ public class Registro_consulta {
 	public void setObservacoes(String observacoes) {
 		Observacoes = observacoes;
 	}
-	public void adicionarProcedimento(Controle_procedimentos procedimento) {
+	public void adicionarProcedimento(ControleProcedimentos procedimento) {
         procedimentos_feitos.add(procedimento);
     }
 

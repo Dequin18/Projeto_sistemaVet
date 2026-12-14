@@ -4,23 +4,23 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class Tutores {
+public class Tutor {
 
     private String nome;
-    private String CPF;
-    private String Telefone;
+    private String cpf;
+    private String telefone;
     private Animal ani;
     private List<Animal> meusAnimais;
     
-	public Tutores(String nome, String cPF, String telefone) {
+	public Tutor(String nome, String cPF, String telefone) {
 		super();
 		this.nome = nome;
-		this.CPF = cPF;
-		this.Telefone = telefone;
+		this.cpf = cPF;
+		this.telefone = telefone;
 		meusAnimais = new ArrayList<Animal>();
 
 	}
-public Tutores() {
+public Tutor() {
 	 this.meusAnimais = new ArrayList<>();
 }
 	public String getNome() {
@@ -31,31 +31,31 @@ public Tutores() {
 		this.nome = nome;
 	}
 
-	public String getCPF() {
-		return CPF;
+	public String getCpf() {
+		return cpf;
 	}
 
-	public void setCPF(String cPF) {
-		CPF = cPF;
+	public void setCpf(String cPF) {
+		cpf = cPF;
 	}
 
 	public String getTelefone() {
-		return Telefone;
+		return telefone;
 	}
 
 	public void setTelefone(String telefone) {
-		Telefone = telefone;
+		this.telefone = telefone;
 	}
    
 
-public void AddAnimais(String nome_Animal, String raça, int idade,double peso, String tipo_Animal) {
+public void addAnimais(String nome_Animal, String raça, int idade,double peso, String tipo_Animal) {
 	ani = new Animal(nome_Animal, raça, idade, peso, tipo_Animal);
 	meusAnimais.add(ani);
 	
 	}
 	
-public void RemoveAnimais(String name) {
-		if(meusAnimais.removeIf(ani -> ani.getNome_Animal().equalsIgnoreCase(name))) {
+public void removeAnimais(String name) {
+		if(meusAnimais.removeIf(ani -> ani.getNomeAnimal().equalsIgnoreCase(name))) {
 			System.out.println("Animal removido com sucesso");
 		}
 		else {
@@ -63,13 +63,13 @@ public void RemoveAnimais(String name) {
 		}
 	}
 
-public void ListarAnimais() {
+public void listarAnimais() {
 	System.out.println(meusAnimais.toString());
 }
 
 public Animal buscarAni(String name){
 	for(Animal ani : meusAnimais) {
-		if(ani.getNome_Animal().equalsIgnoreCase(name)) {
+		if(ani.getNomeAnimal().equalsIgnoreCase(name)) {
 			return ani;
 		}
 	}
